@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Nerineの弾き語りライブで聴きたい曲を探す。曲リクエスト受付と、受付サイトが開かないときの曲一覧。">
+<title>曲リクエスト | Nerine</title>
+<style>
+:root{color-scheme:dark;--text:#f8edda;--sub:#d0c1a7;--bg:#17130e;--card:#262017;--line:#554531;--accent:#ffc573}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.65 system-ui,sans-serif}
+main{width:min(100% - 2rem,46rem);margin:2rem auto}h1,h2{line-height:1.25}p{max-width:66ch}a{color:var(--accent)}.card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,3.5vw,1.6rem);margin:1.3rem 0}
+.action,button{display:inline-block;color:var(--text);background:#352a1b;border:1px solid #8c7150;border-radius:.6rem;padding:.55rem .85rem;min-height:44px;font:inherit;text-decoration:none;cursor:pointer}.primary{background:var(--accent);color:#241507;font-weight:700}.sub{color:var(--sub)}.actions{display:flex;gap:.7rem;flex-wrap:wrap}.entry{display:flex;justify-content:space-between;align-items:center;gap:.7rem;padding:.75rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.entry span{display:block}.entry button{flex:none}.sample{display:block;width:100%;margin:.55rem 0}.entry:last-child{border-bottom:none}#results{list-style:none;margin:0;padding:0}
+input,#copybox{width:100%;min-height:44px;color:var(--text);background:#15120e;border:1px solid #8c7150;border-radius:.55rem;padding:.5rem .65rem;font:inherit}:focus-visible{outline:3px solid #ffd793;outline-offset:3px}[hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<nav aria-label="ナビゲーション"><a href="/">← Nerine 公式サイト</a></nav>
+<h1>曲リクエスト</h1>
+<p>水曜の隠れ家アコギライブで聴きたい曲を探そう。リクエストは任意です。聴くだけの参加も歓迎。</p>
+<section class="card" aria-labelledby="normal">
+<h2 id="normal">いつものリクエスト受付</h2>
+<p>曲を検索して送ると、受付中は配信者側で確認できます。受付状況はリンク先で確認してください。</p>
+<a class="action primary" href="https://nerine-song-requests.nerine.chatgpt.site/">受付サイトを開く →</a>
+</section>
+<section class="card" aria-labelledby="backup">
+<h2 id="backup">受付サイトが開かないとき</h2>
+<p>この一覧から曲を探して、配信中のYouTubeライブチャット、またはVRChat会場で曲名を伝えてください。このページから自動送信はされません。</p>
+<div class="actions"><a class="action" href="https://www.youtube.com/@nerinech/streams">YouTube配信一覧</a><a class="action" href="https://vrchat.com/home/group/grp_99bda2d7-22ab-49a7-9d45-89f3ce8a5cf0">VRChatグループ</a></div>
+<p class="sub">2026年12月14日時点の控え。最新の曲や受付状況は上の受付サイトをご確認ください。</p>
+<label for="search">曲名・アーティスト名で探す</label>
+<input id="search" type="search" autocomplete="off" placeholder="例：ピエロ、平井堅">
+<p id="count" class="sub" aria-live="polite"></p>
+<ul id="results"></ul>
+<button type="button" id="more" hidden>さらに表示</button>
+<p id="feedback" role="status"></p>
+<label id="copy-label" for="copybox" hidden>コピー用のリクエスト文</label>
+<input id="copybox" readonly hidden>
+<noscript><p>一覧検索にはブラウザのJavaScriptが必要です。上の受付リンクや配信チャットは利用できます。</p></noscript>
+</section></main>
+<script id="songs" type="application/json">[{"title":"ピエロ","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"エンターテイナー","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"君じゃなきゃダメみたい","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"幻想アンダーグラウンド","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"楽園都市","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"パラレルワールド","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"ようこそジャパリパークへ","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"乗ってけ!ジャパリビート","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"終焉的メロドラマ","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"別れの種だね","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"ファイヤー！","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"HOLLOW HUNGER","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"Clattanoia","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"耳の聞こえなくなった恋人とそのうたうたい","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"トライアングル","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"不可侵領域デストロイヤー","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"MANKAI☆開花宣言","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"奇天烈ポエマー","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"ソングライター","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"枕男子","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"眼鏡ダーリン","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"Go EXCEED!!","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"オトモダチフィルム","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"ピーターパン・シンドローム","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"UNION","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"英雄の歌","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"碧い砲撃","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"ボーダーライン","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"インパーフェクト","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"モラトリアムダンスフロア","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"ギフト","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"HIGHEST","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"uni-verse","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"死んだ!","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"ほのかてらす","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"僕らの箱庭","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"ギャンブリングホール","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"ストーリー","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"東京ループ","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"ただいま","artist":"大石昌良 / オーイシマサヨシ / OxT"},{"title":"innocent starter","artist":"水樹奈々"},{"title":"ETERNAL BLAZE","artist":"水樹奈々"},{"title":"Don’t be long","artist":"水樹奈々"},{"title":"Angel Blossom","artist":"水樹奈々"},{"title":"Destiny's Prelude","artist":"水樹奈々"},{"title":"Invisible Heat","artist":"水樹奈々"},{"title":"NEVER SURRENDER","artist":"水樹奈々"},{"title":"GET BACK","artist":"水樹奈々"},{"title":"深愛","artist":"水樹奈々"},{"title":"FINAl COMMANDER","artist":"水樹奈々"},{"title":"Lemon","artist":"米津玄師 / ハチ"},{"title":"orion","artist":"米津玄師 / ハチ"},{"title":"LOSER","artist":"米津玄師 / ハチ"},{"title":"vivi","artist":"米津玄師 / ハチ"},{"title":"灰色と青","artist":"米津玄師 / ハチ"},{"title":"アイネクライネ","artist":"米津玄師 / ハチ"},{"title":"ピースサイン","artist":"米津玄師 / ハチ"},{"title":"砂の惑星","artist":"米津玄師 / ハチ"},{"title":"海の幽霊","artist":"米津玄師 / ハチ"},{"title":"TEENAGE RIOT","artist":"米津玄師 / ハチ"},{"title":"Flamingo","artist":"米津玄師 / ハチ"},{"title":"KICK BACK","artist":"米津玄師 / ハチ"},{"title":"まちがいさがし","artist":"米津玄師 / ハチ"},{"title":"奏","artist":"スキマスイッチ"},{"title":"ユリーカ","artist":"スキマスイッチ"},{"title":"雫","artist":"スキマスイッチ"},{"title":"ボクノート","artist":"スキマスイッチ"},{"title":"全力少年","artist":"スキマスイッチ"},{"title":"蕾","artist":"コブクロ"},{"title":"ここにしか咲かない花","artist":"コブクロ"},{"title":"君という名の翼","artist":"コブクロ"},{"title":"今、咲き誇る花たちよ","artist":"コブクロ"},{"title":"ギラギラ","artist":"Ado"},{"title":"フィクション","artist":"sumika"},{"title":"天体観測","artist":"BUMP OF CHICKEN"},{"title":"ラフ・メイカー","artist":"BUMP OF CHICKEN"},{"title":"Hello,world!","artist":"BUMP OF CHICKEN"},{"title":"カルマ","artist":"BUMP OF CHICKEN"},{"title":"栄光の架橋","artist":"ゆず"},{"title":"サウダージ","artist":"ポルノグラフィティ"},{"title":"メリッサ","artist":"ポルノグラフィティ"},{"title":"今宵、月が見えずとも","artist":"ポルノグラフィティ"},{"title":"アゲハ蝶","artist":"ポルノグラフィティ"},{"title":"オー！リバル","artist":"ポルノグラフィティ"},{"title":"シーソーゲーム～勇敢な恋の歌～","artist":"Mr.Children"},{"title":"innocent world","artist":"Mr.Children"},{"title":"掌","artist":"Mr.Children"},{"title":"GIFT","artist":"Mr.Children"},{"title":"箒星","artist":"Mr.Children"},{"title":"HANABI","artist":"Mr.Children"},{"title":"楓","artist":"スピッツ"},{"title":"ロビンソン","artist":"スピッツ"},{"title":"空も飛べるはず","artist":"スピッツ"},{"title":"3月9日","artist":"レミオロメン"},{"title":"粉雪","artist":"レミオロメン"},{"title":"昼鳶","artist":"ヨルシカ"},{"title":"ドラマツルギー","artist":"Eve"},{"title":"廻廻奇譚","artist":"Eve"},{"title":"夜空ノムコウ","artist":"SMAP"},{"title":"あとひとつ","artist":"FUNKY MONKY BABYS"},{"title":"LOVE SONG","artist":"FUNKY MONKY BABYS"},{"title":"DADDY！DADDY！DO！","artist":"鈴木雅之"},{"title":"星空のディスタンス","artist":"THE ALFEE"},{"title":"一番の宝物","artist":"LiSA"},{"title":"oath sign","artist":"LiSA"},{"title":"紅蓮華","artist":"LiSA"},{"title":"炎","artist":"LiSA"},{"title":"ドライフラワー","artist":"優里"},{"title":"レオ","artist":"優里"},{"title":"さよならエレジー","artist":"菅田将暉"},{"title":"ワタリドリ","artist":"[Alexandros]"},{"title":"硝子の少年","artist":"KinKi Kids"},{"title":"どんなときも","artist":"槇原敬之"},{"title":"もう恋なんてしない","artist":"槇原敬之"},{"title":"YELL","artist":"いきものがかり"},{"title":"ブルーバード","artist":"いきものがかり"},{"title":"ガンダーラ","artist":"ゴダイゴ"},{"title":"銀河鉄道999","artist":"ゴダイゴ"},{"title":"青いベンチ","artist":"サスケ"},{"title":"My Song","artist":"Girls Dead Monster"},{"title":"unravel","artist":"TK from 凛として時雨"},{"title":"キミがいれば","artist":"伊織"},{"title":"曇天","artist":"DOES"},{"title":"Butter-Fly","artist":"和田光司"},{"title":"スカイクラッドの観測者","artist":"いとうかなこ"},{"title":"アンインストール","artist":"石川智晶"},{"title":"なんでもないや","artist":"RADWIMPS"},{"title":"夢灯籠","artist":"RADWIMPS"},{"title":"Ring of Fortune","artist":"佐々木恵梨"},{"title":"Sing My Pleasure","artist":"ヴィヴィ"},{"title":"Shangri-La","artist":"angela"},{"title":"オリオンをなぞる","artist":"UNISON SQUARE GARDEN"},{"title":"やさしくなりたい","artist":"斉藤和義"},{"title":"おジャ魔女カーニバル!!","artist":"MAHO堂"},{"title":"星間飛行","artist":"ランカ・リー=中島愛"},{"title":"勇気100%","artist":"光GENJI"},{"title":"残酷な天使のテーゼ","artist":"高橋洋子"},{"title":"魂のルフラン","artist":"高橋洋子"},{"title":"林檎華憐歌","artist":"ビートまりお"},{"title":"残響散歌","artist":"Aimer"},{"title":"Brave Shine","artist":"Aimer"},{"title":"蒼い鳥","artist":"如月千早(今井麻美)"},{"title":"約束","artist":"如月千早(今井麻美)"},{"title":"花になって","artist":"緑黄色社会"},{"title":"心絵","artist":"ロードオブメジャー"},{"title":"LEVEL5-judgelight-","artist":"fripSide"},{"title":"black bullet","artist":"fripSide"},{"title":"Funny Bunny","artist":"The Sketchbook"},{"title":"HONEY","artist":"L'Arc〜en〜Ciel"},{"title":"flower","artist":"L'Arc〜en〜Ciel"},{"title":"winter fall","artist":"L'Arc〜en〜Ciel"},{"title":"高嶺の花子さん","artist":"Back number"},{"title":"ひとりぼっちじゃない","artist":"coba & 宮沢和史"},{"title":"雪の華","artist":"中島美嘉"},{"title":"home","artist":"木山裕策"},{"title":"Glass","artist":"河村隆一"},{"title":"PAPERMOON","artist":"Tommy heavenly6"},{"title":"地上の星","artist":"中島みゆき"},{"title":"糸","artist":"中島みゆき"},{"title":"空と君のあいだに","artist":"中島みゆき"},{"title":"銀の龍の背に乗って","artist":"中島みゆき"},{"title":"I’ｍ a mess","artist":"MY FIRST STORY"},{"title":"帰還","artist":"西沢幸奏"},{"title":"宙船","artist":"TOKIO"},{"title":"浪漫飛行","artist":"米米ＣＬＵＢ"},{"title":"勝手にしやがれ","artist":"沢田研二"},{"title":"アイロニ","artist":"ボカロ"},{"title":"独りんぼエンヴィー","artist":"ボカロ"},{"title":"ヨンジュウナナ","artist":"ボカロ"},{"title":"サリシノハラ","artist":"ボカロ"},{"title":"鎖の少女","artist":"ボカロ"},{"title":"からくりピエロ","artist":"ボカロ"},{"title":"glow","artist":"ボカロ"},{"title":"ピエロ（ＫＥＩ）","artist":"ボカロ"},{"title":"ローリンガール","artist":"ボカロ"},{"title":"深海少女","artist":"ボカロ"},{"title":"Calc.","artist":"ボカロ"},{"title":"リンネ","artist":"ボカロ"},{"title":"ロストワンの号哭","artist":"ボカロ"},{"title":"天樂","artist":"ボカロ"},{"title":"再教育","artist":"ボカロ"},{"title":"東京テディベア","artist":"ボカロ"},{"title":"Just a game","artist":"ボカロ"},{"title":"少年少女モラトリアムサヴァイヴ","artist":"ボカロ"},{"title":"敗北の少年","artist":"ボカロ"},{"title":"地球最後の告白を","artist":"ボカロ"},{"title":"しわ","artist":"ボカロ"},{"title":"モザイクロール","artist":"ボカロ"},{"title":"夜もすがら君想ふ","artist":"ボカロ"},{"title":"ルートスフィア","artist":"ボカロ"},{"title":"KING","artist":"ボカロ"},{"title":"カゲロウデイズ","artist":"ボカロ"},{"title":"夜咄ディセイブ","artist":"ボカロ"},{"title":"如月アテンション","artist":"ボカロ"},{"title":"チルドレンレコード","artist":"ボカロ"},{"title":"サマータイムレコード","artist":"ボカロ"},{"title":"ロスタイムメモリー","artist":"ボカロ"},{"title":"想像フォレスト","artist":"ボカロ"},{"title":"オツキミリサイタル","artist":"ボカロ"},{"title":"天ノ弱","artist":"ボカロ"},{"title":"夕立のりぼん","artist":"ボカロ"},{"title":"ルカルカ★ナイトフィーバー","artist":"ボカロ"},{"title":"紅一葉","artist":"ボカロ"},{"title":"Hello,Worker","artist":"ボカロ"},{"title":"シャルル","artist":"ボカロ"},{"title":"ケッペキショウ","artist":"ボカロ"},{"title":"ラストエフェクト","artist":"ボカロ"},{"title":"放課後ストライド","artist":"ボカロ"},{"title":"ユーレイ","artist":"ボカロ"},{"title":"フォニィ","artist":"ボカロ"},{"title":"ディストピア・ジパング","artist":"ボカロ"},{"title":"Re:スタート","artist":"Nerineオリジナル"},{"title":"ヒカリノサキ","artist":"Nerineオリジナル"},{"title":"エンターテイナーわかば","artist":"Nerineオリジナル"},{"title":"GIFT","artist":"Nerineオリジナル"},{"title":"現実パラドックス","artist":"Nerineオリジナル"},{"title":"Misfit","artist":"Nerineオリジナル"},{"title":"翼～you are the HERO～","artist":"ソロギター"},{"title":"黄昏","artist":"ソロギター"},{"title":"innocent starter","artist":"ソロギター"},{"title":"ETERNALBLAZE","artist":"ソロギター"},{"title":"コナンのテーマ","artist":"ソロギター"},{"title":"あの夏へ","artist":"ソロギター"},{"title":"Lilium","artist":"ソロギター"},{"title":"My heart will go on","artist":"ソロギター"},{"title":"phunkdefied","artist":"ソロギター"},{"title":"丸の内サディスティック","artist":"ソロギター"},{"title":"踊り子","artist":"村下孝蔵"},{"title":"ルパン三世のテーマ","artist":"ソロギター"},{"title":"歩いて帰ろう","artist":"斉藤和義"},{"title":"ノンフィクション","artist":"平井堅"}]</script>
+<script>
+'use strict';
+const el = (id) => document.getElementById(id);
+const songs = JSON.parse(el('songs').textContent);
+const fold = (s) => s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[‐‑–—−]/g,'-');
+let limit=30;
+function render(reset) {
+  const query=fold(el('search').value).trim().split(/\s+/).filter(Boolean);
+  const matches=songs.filter(s=>query.every(token=>fold(s.title+' '+s.artist).includes(token)));
+  const list=el('results');
+  if(reset) list.replaceChildren();
+  const from=list.childElementCount;
+  const frag=document.createDocumentFragment();
+  for(const s of matches.slice(from,limit)){
+    const li=document.createElement('li');li.className='entry';
+    const wrap=document.createElement('div');
+    const title=document.createElement('strong');title.textContent=s.title;
+    const artist=document.createElement('span');artist.className='sub';artist.textContent=s.artist;
+    wrap.append(title,artist);
+    const button=document.createElement('button');button.type='button';button.textContent='コピー';button.setAttribute('aria-label',s.title+'のリクエスト文をコピー');
+    button.addEventListener('click',async()=>{
+      const value='リクエスト：'+s.title+(s.artist?'（'+s.artist+'）':'');
+      const box=el('copybox');
+      try{
+        await navigator.clipboard.writeText(value);
+        box.hidden=true;el('copy-label').hidden=true;el('feedback').textContent='コピーしました。配信チャットに貼り付けてください。';
+      }catch{
+        box.hidden=false;el('copy-label').hidden=false;box.value=value;box.focus();box.select();
+        el('feedback').textContent='選択した文をコピーして配信チャットに貼り付けてください。';
+      }
+    });
+    li.append(wrap,button);frag.append(li);
+  }
+  list.append(frag);
+  el('count').textContent=matches.length?matches.length+'曲（'+Math.min(limit,matches.length)+'曲を表示）':'該当する曲はありません。別の名前で検索するか、会場で相談してください。';
+  el('more').hidden=matches.length<=limit;
+  if(!reset&&list.children[from]) list.children[from].querySelector('button').focus();
+}
+el('search').addEventListener('input',()=>{limit=30;render(true);});
+el('more').addEventListener('click',()=>{limit+=30;render(false);});
+render(true);
+</script>
+</body>
+</html>
