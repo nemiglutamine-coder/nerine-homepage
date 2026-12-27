@@ -486,64 +486,6 @@
   .foot .fname{font-family:"Shippori Mincho B1", serif; color:#fff; font-weight:800; letter-spacing:.14em; font-size:18px}
   .foot p{margin:0; font-size:13px}
   .foot .domain{margin-left:auto; font-family:ui-monospace, monospace; font-size:13px; color:#d99a3d}
-
-  /* Responsive rhythm and focus tokens (2026-12-27); existing Nerine palette and imagery. */
-  :root{--space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-6:1.5rem;--space-8:2rem;--radius-card:.875rem;--focus-ring:var(--blue)}
-  :focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
-  .nav :focus-visible,.hero :focus-visible,.song :focus-visible{outline-color:#e8b45a}
-  [id]{scroll-margin-top:5rem}
-  .btn,.filter-btn,.group-link,.cal-link,.release .mv-links a,.updates-close{min-height:44px}
-  .updates-close{width:44px;height:44px}
-  .updates-panel{max-height:calc(100dvh - 6rem);overflow-y:auto}
-  .hero-desc,.regular-body p,.profile-grid p,.music-note,.faq-item p,.step p{font-size:1rem}
-  .event>*{min-width:0}
-  .event h3,.event .where,.gear dd,.kv dd,.link-card span{overflow-wrap:anywhere}
-  .qr-card img{width:min(100%,132px);height:auto;aspect-ratio:1}
-  .regular,.event,.gear,.logo-card,.visuals figure,.step,.link-card,.qr-card,.faq-item{border-radius:var(--radius-card)}
-  .hero-cta .btn,.event .act .cal-link{white-space:normal;text-align:center}
-  @media (max-width:640px){
-    .wrap,.nav-inner,.banner-strip{padding-inline:var(--space-4)}
-    .nav-inner{gap:var(--space-2);padding-block:var(--space-2)}
-    .nav-links{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;gap:var(--space-1);padding-bottom:var(--space-1)}
-    .nav-links a{flex:none;font-size:.875rem;min-height:44px;padding-inline:var(--space-3)}
-    .updates-btn{margin-left:0}
-    .updates-panel{top:7.25rem;right:var(--space-4);max-height:calc(100dvh - 8.25rem);width:min(22.5rem,calc(100vw - 2rem))}
-    [id]{scroll-margin-top:8rem}
-    .hero-photo{height:clamp(16rem,78vw,23rem);min-height:0}
-    .hero-copy{padding:var(--space-6) var(--space-4) var(--space-8)}
-    .hero h1{font-size:clamp(3rem,13vw,4rem)}
-    .hero-next{padding:var(--space-4);margin-top:var(--space-6)}
-    .hero-cta{margin-top:var(--space-6);gap:var(--space-3)}
-    .hero-cta .btn{flex:1 1 12rem}
-    section{padding-top:3rem}
-    .sec-head{gap:var(--space-2);margin-bottom:var(--space-6)}
-    .sec-head .note{margin-left:0}
-    .event{grid-template-columns:4rem minmax(0,1fr);padding:var(--space-4);gap:var(--space-2) var(--space-3)}
-    .event .date{padding-right:var(--space-2)}
-    .event .act{flex-wrap:wrap}
-    .event .act .cal-link{flex:1 1 8rem}
-    .regular-body,.gear,.song,.step,.faq-item,.music-note,.old-gear{padding:var(--space-4)}
-    .chibi-note{gap:var(--space-3);padding:var(--space-3)}
-    .chibi-note img{width:5rem;height:5rem}
-    .qr-grid{gap:var(--space-2)}
-    .qr-card{padding:var(--space-3)}
-    .foot .domain{margin-left:0}
-  }
-  @media (max-width:360px){
-    .gear dl,.kv{gap:.5rem}
-    .qr-card{padding:.5rem}
-    .hero-next .cd{min-width:3.5rem}
-  }
-
-
-  @media (min-width:1080px){
-    .nav-brand{flex:none;white-space:nowrap}
-    .nav-links{gap:0;flex-wrap:nowrap}
-    .nav-links a{white-space:nowrap;padding-inline:7px;letter-spacing:.015em;font-size:.82rem}
-    .updates-btn{margin-left:2px;padding-inline:10px;white-space:nowrap}
-  }
-  @media(max-width:640px){.nav-links{scrollbar-color:#91a2b8 transparent}}
-
 </style>
 </head>
 <body>
@@ -643,7 +585,7 @@
   <section id="live">
     <div class="sec-head">
       <h2>ライブ・イベント</h2><span class="en">LIVE / EVENT</span>
-      <span class="note">2026年12月24日 時点の情報</span>
+      <span class="note">2026年12月28日 時点の情報</span>
     </div>
 
     <article class="regular">
@@ -683,16 +625,6 @@
     <p class="live-subnote">VRChatの定期ライブとは別に、現地会場で出演するライブの日程です。関西を中心に、少しずつ機会を増やしていきます。</p>
 
     <ul class="sched">
-      <li class="event" data-kind="real">
-        <div class="date"><div class="yr">2026</div><div class="md">12/27</div><div class="dow">SUN</div></div>
-        <div>
-          <h3>アコースティックライブ No.65</h3>
-          <p class="where">開演 14:00 ／ 多目的スペース園（播磨町）</p>
-          <div class="tags"><span class="tag real">リアルライブ</span><span class="tag">入場料 ¥1,500（1ドリンク付き）</span></div>
-        </div>
-        <div class="act"></div>
-      </li>
-
       <li class="event" data-kind="real">
         <div class="date"><div class="yr">2027</div><div class="md">01/30</div><div class="dow">SAT</div></div>
         <div>
